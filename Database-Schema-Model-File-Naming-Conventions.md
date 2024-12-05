@@ -1,4 +1,4 @@
-# Schema Model File Naming Conventions for Express.js with MongoDB and MySQL
+# Database Schema/Model File Naming Conventions with MongoDB and MySQL
 
 This guide outlines the recommended naming conventions for schema model files in an Express.js application using MongoDB and MySQL. Consistent naming helps maintain readability, organization, and adherence to industry standards.
 
