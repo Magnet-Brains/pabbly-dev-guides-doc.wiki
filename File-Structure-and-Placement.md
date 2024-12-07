@@ -22,7 +22,7 @@
      ```bash
      /config
      ├── config.js          # General config
-     ├── db.js              # Database-related config
+     ├── db-config.js       # Database-related config
      └── production.json    # Production environment config
      ```
    - You can load specific configurations based on the environment:
@@ -71,6 +71,7 @@ Choosing proper naming conventions for application files is critical to maintain
 
 #### **A. Configuration Files**
    - Configuration files should clearly indicate their purpose. If the configuration is environment-specific (e.g., development or production), it should be reflected in the file name.
+   - Use `kebab-case` for naming.
    - Use `config` or `settings` as part of the name for clarity.
    - **Example**:
      - **Good**: `app-config.js`, `db-config.js`, `webpack.config.js`
@@ -80,7 +81,7 @@ Choosing proper naming conventions for application files is critical to maintain
 
 #### **B. Controller Files**
    - For frameworks like **Express.js**, **Laravel**, or **Ruby on Rails**, controller file names should reflect the resource they handle, followed by `Controller`.
-   - Use PascalCase for naming.
+   -    Use `PascalCase` for naming.
    - **Example (Node.js/Express)**:
      - **Good**: `UserController.js`, `UserController.js`
      - **Example (Laravel)**:
@@ -104,15 +105,13 @@ Choosing proper naming conventions for application files is critical to maintain
 #### **E. Middleware Files**
    - Middleware files should include `middleware` in the name to make it clear they handle middleware logic.
    - **Example**:
-     - **Good**: `auth-middleware.js`, `logging-middleware.js`
-     - **You can group with middlewares directory**: `middlewares/authentication.js`, `middlewares/logging.js`
+     - **Good**: `auth-middleware.js`, `logging-middleware.js`  
      - **Bad**: `auth.js`, `log.js` (unclear purpose)
 
 #### **F. Utility/Helper Files**
-   - Utility or helper files that contain reusable functions should have `util`, `helper`, or `utils` in the name.
+   - Utility or helper files that contain reusable functions should have `util`, `helper`, or `service` in the name.
    - **Example**:
-     - **Good**: `date-utils.js`, `file-helper.js`, `math-utils.js`
-     - **You can group with utils/helpers directory**: `utils/file.js`, `helpers/math.js`
+     - **Good**: `date-util.js`, `file-helper.js`, `math-util.js`, `math-service.js`     
      - **Bad**: `date.js`, `math.js`
 
 ---
@@ -147,7 +146,7 @@ Choosing proper naming conventions for application files is critical to maintain
    - For route files in Express.js or similar frameworks, include the resource they handle in the file name.
    - Use plural form to represent multiple resources (e.g., `users`, `posts`).
    - **Example**:
-     - **Good**: `users-routes.js`, `posts-routes.js`
+     - **Good**: `users-route.js`, `posts-route.js`
      - **Bad**: `user.js`, `post.js` (ambiguous)
 
 #### **B. Database Files**
@@ -216,14 +215,6 @@ Choosing proper naming conventions for application files is critical to maintain
 #### **B. License Files**
    - Use `LICENSE` (all caps) for the license file in your project.
 
-#### **C. Git Hooks**
-   - Git hooks (pre-commit,
-
- post-commit, etc.) should follow the naming pattern recommended by Git.
-   - **Example**:
-     - `pre-commit`
-     - `post-commit`
-
 ---
 
 ### **9. Example File Naming Structure for a Node.js API Application**
@@ -239,8 +230,8 @@ Choosing proper naming conventions for application files is critical to maintain
 │   │   └── User.js
 │   │   └── Post.js
 │   ├── /routes              # Route files
-│   │   └── users-routes.js
-│   │   └── posts-routes.js
+│   │   └── users-route.js
+│   │   └── posts-route.js
 │   ├── /middlewares         # Middleware files
 │   │   └── auth-middleware.js
 │   │   └── logging-middleware.js
@@ -248,7 +239,7 @@ Choosing proper naming conventions for application files is critical to maintain
 │   │   └── email-service.js
 │   │   └── auth-service.js
 │   ├── /utils               # Utility functions
-│   │   └── date-utils.js
+│   │   └── date-util.js
 │   └── /config              # Configuration files
 │       └── db-config.js
 │       └── app-config.development.js
