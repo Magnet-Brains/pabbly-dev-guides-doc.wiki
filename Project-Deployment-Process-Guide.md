@@ -205,7 +205,8 @@ server {
 Additional SSL Setup Steps:
 ```bash
 # Install Certbot
-sudo apt install certbot python3-certbot-nginx -y
+sudo snap install --classic certbot
+sudo ln -s /snap/bin/certbot /usr/bin/certbot
 
 # Obtain SSL certificates for both domains
 sudo certbot --nginx -d production.yourdomain.com
