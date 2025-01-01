@@ -1,62 +1,78 @@
-I'll help you set up branch protection rules and automated workflows for your GitHub repository. Let me break this down into steps:
+Here's the complete step-by-step guide for your GitHub workflow:
 
+1. Start with New Feature:
+   ```bash
+   # Make sure you're on master branch first
+   git checkout master
+   git pull origin master
+   
+   # Create and switch to new feature branch
+   git checkout -b feature/your-feature-name
+   ```
 
+2. Work and Commit Changes:
+   ```bash
+   # Make your changes
+   git add .
+   git commit -m "Description of your changes"
+   
+   # Push feature branch to GitHub
+   git push origin feature/your-feature-name
+   ```
 
-```yaml
-# .github/workflows/branch-cleanup.yml
-name: Branch Cleanup
+3. Create PR to Staging:
+   - Go to GitHub repository
+   - Click "New Pull Request"
+   - Set:
+     - Base branch: `staging`
+     - Compare branch: `feature/your-feature-name`
+   - Add description of your changes
+   - Click "Create Pull Request"
 
-on:
-  pull_request:
-    types: [closed]
-  delete:
-    branches:
-      - master
+4. Get PR Approved and Merge to Staging:
+   - Wait for code review
+   - Address any review comments if needed
+   - Once approved, click "Merge Pull Request"
+   - Your feature branch will be automatically deleted
 
-jobs:
-  delete-branch:
-    runs-on: ubuntu-latest
-    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'master'
-    steps:
-      - name: Delete branch
-        uses: SvanBoxel/delete-merged-branch@main
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+5. Create PR from Staging to Master:
+   - Create new PR
+   - Set:
+     - Base branch: `master`
+     - Compare branch: `staging`
+   - Add description (can reference the previous PR)
+   - Click "Create Pull Request"
 
+6. Final Approval and Merge:
+   - Get required approvals
+   - Once approved, click "Merge Pull Request"
+   - The changes are now in master
+
+Quick Commands Reference:
+```bash
+# Check current branch
+git branch
+
+# Check remote branches
+git branch -r
+
+# Update your local staging/master
+git checkout staging
+git pull origin staging
+
+git checkout master
+git pull origin master
+
+# If you need to sync your branch with staging
+git checkout feature/your-feature-name
+git merge staging  # Only if you need to update from staging
 ```
 
-Here's how to set up your repository with the requested workflow:
+Remember:
+- Always pull latest changes before creating new branches
+- Make sure your branch name is descriptive (e.g., `feature/add-login`, `feature/fix-payment-bug`)
+- Write clear commit messages and PR descriptions
+- Double-check the base branch when creating PRs
+- Test your changes after merging to staging
 
-1. First, set up branch protection rules for both master and staging:
-   - Go to your repository → Settings → Branches
-   - Under "Branch protection rules" click "Add rule"
-   - For each branch (master and staging):
-     - Pattern: `master` (or `staging`)
-     - Enable "Require pull request reviews before merging"
-     - Set required number of approvals (typically 1 or more)
-     - Save changes
-
-2. Your workflow process will be:
-   ```
-   feature-branch → staging → master
-   ```
-   - Create new feature branch from master
-   - Make changes in feature branch
-   - Create PR to merge into staging
-   - After approval and testing, merge to staging
-   - Create PR from staging to master
-   - After approval, merge to master
-
-3. I've provided a GitHub Actions workflow file above that will automatically delete feature branches after they're merged to master. Save this file in your repository at `.github/workflows/branch-cleanup.yml`
-
-Additional Recommendations:
-1. Consider adding these protection rules:
-   - "Require status checks to pass before merging"
-   - "Require branches to be up to date before merging"
-   - "Do not allow bypassing the above settings"
-
-2. You might also want to:
-   - Enforce linear history using "Require linear history"
-   - Prevent force pushes using "Prevent force pushes"
-
-Would you like me to explain any part of this setup in more detail or help with additional configuration options?
+Would you like me to explain any part of this process in more detail?
